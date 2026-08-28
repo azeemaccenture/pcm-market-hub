@@ -1,5 +1,10 @@
+import ResumeGate from '@/components/ResumeGate'
 import WizardShell from '@/components/wizard/WizardShell'
 
 export default function Home() {
-  return <WizardShell />
+  return (
+    <ResumeGate>
+      <WizardShell />
+    </ResumeGate>
+  )
 }

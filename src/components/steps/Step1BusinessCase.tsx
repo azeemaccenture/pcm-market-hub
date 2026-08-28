@@ -1,6 +1,7 @@
 'use client'
 
 import type { MarketData } from '@/lib/types'
+import SectionGuide from '@/components/SectionGuide'
 
 interface Props {
   marketData: MarketData
@@ -53,6 +54,19 @@ export default function Step1BusinessCase({ marketData, setMarketData }: Props) 
 
   return (
     <div className="space-y-8">
+      <SectionGuide
+        topicId="market-profile"
+        title="Why we start with your market profile"
+        summary="The answers here shape everything that follows. Whether your market is a net-new deployment or a migration from an existing Salsify instance changes which questions you get asked, what the risks are, and how long configuration takes. Your category mix and product volume determine how the data model is applied for you."
+        points={[
+          'Net-new markets start with a clean instance and no legacy to decommission.',
+          'Migration markets carry existing workflows and channels — some will not carry over, and those need documenting.',
+          'The SPOC is the single accountable decision-maker for this market. Requirements, UAT and go-live all need their sign-off.',
+        ]}
+        marketData={marketData}
+        setMarketData={setMarketData}
+      />
+
       {/* Market Details */}
       <div className="bg-white rounded-lg border p-8">
         <h2 className={headingClass}>Market Details</h2>

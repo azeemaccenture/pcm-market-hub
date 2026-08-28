@@ -1,6 +1,7 @@
 import * as XLSX from 'xlsx'
 import { saveAs } from 'file-saver'
 import type { MarketData } from './types'
+import { TRAINING_CONTACT } from './constants'
 
 type Row = (string | number)[]
 
@@ -71,6 +72,7 @@ export function generateMarketExcel(marketData: MarketData): void {
     ['Catalogs Required', selectedCatalogs.length],
     ['Channels Required', selectedChannels.length],
     ['Workflows Required', selectedWorkflows.length],
+    ['Training Requests', marketData.trainingRequests.length],
   ]
   addSheet(wb, 'Summary', summaryRows, makeCols(['Field', 'Value']))
 
@@ -462,6 +464,33 @@ export function generateMarketExcel(marketData: MarketData): void {
     checklistRows,
     makeCols(['#', 'Checklist Item', 'Owner', 'Status', 'Notes'])
   )
+
+  // ===================================================================
+  // SHEET 9 — Training Requests (final tab)
+  // ===================================================================
+  const trainingRows: Row[] = [
+    [
+      'Training requests raised by ' +
+        (marketData.marketName || 'this market') +
+        '. Route to ' +
+        TRAINING_CONTACT +
+        '.',
+    ],
+    [''],
+    ['Topic', 'Specific Request', 'Date Raised'],
+  ]
+  if (marketData.trainingRequests.length === 0) {
+    trainingRows.push(['No training requests raised by this market.'])
+  } else {
+    marketData.trainingRequests.forEach((r) => {
+      trainingRows.push([r.topicTitle, r.note, r.requestedAt.split('T')[0]])
+    })
+  }
+  addSheet(wb, 'Training Requests', trainingRows, [
+    { wch: 34 },
+    { wch: 55 },
+    { wch: 16 },
+  ])
 
   // ===================================================================
   // Generate and download

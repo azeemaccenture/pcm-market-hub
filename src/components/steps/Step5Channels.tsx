@@ -1,31 +1,14 @@
 'use client'
 
 import { useEffect } from 'react'
-import type { MarketData, ChannelRequirement, ChannelType } from '@/lib/types'
+import type { MarketData, ChannelRequirement } from '@/lib/types'
+import { getDefaultChannels } from '@/lib/defaults'
+import SectionGuide from '@/components/SectionGuide'
 
 interface Props {
   marketData: MarketData
   setMarketData: (data: MarketData) => void
 }
-
-const CHANNEL_TYPES: ChannelType[] = [
-  'Custom Readiness Report',
-  'Amazon Direct Connection',
-  'FTP/SFTP Feed',
-  'Internal Readiness Report',
-  'eCopy / CMS Integration',
-]
-
-const DEFAULT_CHANNELS: ChannelRequirement[] = CHANNEL_TYPES.map((channelType, i) => ({
-  id: 'ch' + (i + 1),
-  channelType,
-  endpointName: '',
-  deliveryMethod: '',
-  fileFormat: '',
-  frequency: '',
-  notes: '',
-  selected: false,
-}))
 
 const ACCENTS: Record<string, string> = {
   ch1: '#1B2A4A',
@@ -49,7 +32,7 @@ const inputClass =
 export default function Step5Channels({ marketData, setMarketData }: Props) {
   useEffect(() => {
     if (marketData.channels.length === 0) {
-      setMarketData({ ...marketData, channels: DEFAULT_CHANNELS })
+      setMarketData({ ...marketData, channels: getDefaultChannels() })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -327,6 +310,19 @@ export default function Step5Channels({ marketData, setMarketData }: Props) {
 
   return (
     <div className="space-y-6">
+      <SectionGuide
+        topicId="channels-config"
+        title="Configuring the channels you selected"
+        summary="Each channel needs an endpoint, a delivery method and a format. Where a retailer is involved, their documented requirements drive the mapping — we cannot configure a channel from an assumption about what a retailer wants."
+        points={[
+          'Standard file-based syndication connectors are in programme scope. Custom integrations require a change request.',
+          'Amazon Direct Connection cannot go live until your market completes Vendor Central authentication.',
+          'Scheduled delivery needs a frequency your team can actually support content for.',
+        ]}
+        marketData={marketData}
+        setMarketData={setMarketData}
+      />
+
       {/* Info box */}
       <div className="bg-blue-50 border-l-4 border-blue-400 rounded p-4 text-sm text-blue-800">
         Channels push product content from Salsify to external systems. Select every channel type

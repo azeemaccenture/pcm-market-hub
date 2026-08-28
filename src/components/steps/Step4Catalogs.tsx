@@ -2,57 +2,13 @@
 
 import { useEffect } from 'react'
 import type { MarketData, CatalogRequirement } from '@/lib/types'
+import { getDefaultCatalogs } from '@/lib/defaults'
+import SectionGuide from '@/components/SectionGuide'
 
 interface Props {
   marketData: MarketData
   setMarketData: (data: MarketData) => void
 }
-
-const DEFAULT_CATALOGS: CatalogRequirement[] = [
-  {
-    id: 'c1',
-    name: 'Internal Sales Catalog',
-    audience: 'Internal sales, distributors, buyers',
-    useCase:
-      'Your sales team needs to share product content with distributors or retail buyers without giving them Salsify access. Products are browsable by category with downloadable spec sheets.',
-    secure: false,
-    includeAssets: false,
-    propertyScope: '',
-    selected: false,
-  },
-  {
-    id: 'c2',
-    name: 'Agency / Partner Asset Portal',
-    audience: 'Agencies, creative partners',
-    useCase:
-      'An external agency or creative partner needs access to approved product assets and pack specifications for campaign or packaging work. Assets can be downloaded directly from the catalog.',
-    secure: false,
-    includeAssets: false,
-    propertyScope: '',
-    selected: false,
-  },
-  {
-    id: 'c3',
-    name: 'Regional Content Portal',
-    audience: 'Regional marketing, product teams',
-    useCase:
-      'Your regional team needs a single destination to view market-approved product content across all categories, updated automatically as data changes in Salsify.',
-    secure: false,
-    includeAssets: false,
-    propertyScope: '',
-    selected: false,
-  },
-  {
-    id: 'c4',
-    name: 'Custom / Other',
-    audience: 'User-defined',
-    useCase: 'Describe your specific catalog requirement below.',
-    secure: false,
-    includeAssets: false,
-    propertyScope: '',
-    selected: false,
-  },
-]
 
 const inputClass =
   'w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#7B2D8B]'
@@ -86,7 +42,7 @@ function Toggle({
 export default function Step4Catalogs({ marketData, setMarketData }: Props) {
   useEffect(() => {
     if (marketData.catalogs.length === 0) {
-      setMarketData({ ...marketData, catalogs: DEFAULT_CATALOGS })
+      setMarketData({ ...marketData, catalogs: getDefaultCatalogs() })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -98,6 +54,19 @@ export default function Step4Catalogs({ marketData, setMarketData }: Props) {
 
   return (
     <div className="space-y-6">
+      <SectionGuide
+        topicId="catalogs-config"
+        title="Configuring the catalogs you selected"
+        summary="For each catalog, we need to know who the audience is, whether access should be restricted, and which product data should be visible to them. A catalog showing the wrong properties to the wrong audience is worse than no catalog."
+        points={[
+          'Property scope is the important field. Be specific about what should and should not be visible.',
+          'Secure access means a password-protected link rather than an open URL.',
+          'Including assets lets recipients download images and files directly.',
+        ]}
+        marketData={marketData}
+        setMarketData={setMarketData}
+      />
+
       {/* Info box */}
       <div className="bg-blue-50 border-l-4 border-blue-400 rounded p-4 text-sm text-blue-800">
         A Salsify Catalog gives non-Salsify users browser access to a curated set of product

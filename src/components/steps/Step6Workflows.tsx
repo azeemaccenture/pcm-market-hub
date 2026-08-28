@@ -8,6 +8,7 @@ import type {
   SalsifyRole,
 } from '@/lib/types'
 import { getDefaultWorkflows } from '@/lib/defaults'
+import SectionGuide from '@/components/SectionGuide'
 
 interface Props {
   marketData: MarketData
@@ -65,6 +66,19 @@ export default function Step6Workflows({ marketData, setMarketData }: Props) {
 
   return (
     <div className="space-y-6">
+      <SectionGuide
+        topicId="workflows-config"
+        title="Assigning workflow task ownership"
+        summary="For each workflow you selected, decide which Salsify role owns each task, which role approves it, and how many days that step should take. These SLAs are not contractual — they set expectations and let the programme team spot a workflow that will stall in practice."
+        points={[
+          'Owner and approver should not usually be the same role — that removes the review.',
+          'Be realistic on SLAs. A two-day legal approval that actually takes ten will look like a system fault.',
+          'You can add tasks if your market has a step the template does not cover.',
+        ]}
+        marketData={marketData}
+        setMarketData={setMarketData}
+      />
+
       {/* Info box */}
       <div className="bg-blue-50 border-l-4 border-blue-400 rounded p-4 text-sm text-blue-800">
         Do not design workflows from scratch — select the business scenarios that apply to your

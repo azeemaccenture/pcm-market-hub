@@ -71,6 +71,36 @@ export interface WorkflowRequirement {
   tasks: WorkflowTask[]
 }
 
+export interface Contact {
+  id: string
+  role: string
+  personName: string
+  email: string
+  required: boolean
+}
+
+export interface Acknowledgement {
+  id: string
+  label: string
+  confirmed: boolean
+}
+
+export type ReadinessStatus = '' | 'ready' | 'partial' | 'gap'
+
+export interface DataReadinessItem {
+  id: string
+  label: string
+  applicable: boolean
+  status: ReadinessStatus
+}
+
+export interface TrainingRequest {
+  topicId: string
+  topicTitle: string
+  requestedAt: string // ISO timestamp
+  note: string
+}
+
 export interface MarketData {
   marketName: string
   zone: 'AOA' | 'EUR' | 'AMS' | 'NA' | ''
@@ -81,6 +111,10 @@ export interface MarketData {
   categories: string[]
   skuCount: string
   businessDrivers: string[]
+  contacts: Contact[]
+  acknowledgements: Acknowledgement[]
+  dataReadiness: DataReadinessItem[]
+  trainingRequests: TrainingRequest[]
   users: User[]
   attributes: Attribute[]
   catalogs: CatalogRequirement[]

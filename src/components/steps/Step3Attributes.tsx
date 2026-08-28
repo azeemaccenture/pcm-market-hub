@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 import type { MarketData, Attribute } from '@/lib/types'
 import { getDefaultAttributes } from '@/lib/defaults'
+import SectionGuide from '@/components/SectionGuide'
 
 interface Props {
   marketData: MarketData
@@ -93,6 +94,20 @@ export default function Step3Attributes({ marketData, setMarketData }: Props) {
 
   return (
     <div className="space-y-6">
+      <SectionGuide
+        topicId="attributes-concept"
+        title="Why attributes are the go-live gate"
+        summary="An attribute is a piece of product information. Some come from PDH and are the global source of truth — those are read-only in Salsify and cannot be edited locally. The rest your market is responsible for. If a mandatory attribute does not exist in the instance, or exists but nobody owns populating it, your market cannot go live. That is what a blocker means here."
+        points={[
+          'The list below is generated from your Step 03 selections. Choosing Amazon or an eCopy workflow adds the attributes those require.',
+          'PDH-controlled attributes are read-only by design. A wrong value must be corrected upstream in PDH, not in Salsify.',
+          'For anything that does not exist yet, we need to know where the data currently sits and who will populate it.',
+          'Some attributes are only required conditionally — mandatory for one category and optional for another.',
+        ]}
+        marketData={marketData}
+        setMarketData={setMarketData}
+      />
+
       {/* Alert */}
       <div className="bg-red-50 border-l-4 border-red-400 rounded p-4 text-sm text-red-800">
         <span className="font-semibold">Attributes are the go-live gate.</span> Any mandatory

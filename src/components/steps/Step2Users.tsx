@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import type { MarketData, User, SalsifyRole } from '@/lib/types'
+import SectionGuide from '@/components/SectionGuide'
 
 interface Props {
   marketData: MarketData
@@ -87,6 +88,19 @@ export default function Step2Users({ marketData, setMarketData }: Props) {
 
   return (
     <div className="space-y-8">
+      <SectionGuide
+        topicId="users-roles"
+        title="How Salsify access works"
+        summary="Access is granted through a fixed set of Salsify roles. Each role determines what a person can see and do, and roles cannot be partially customised for an individual market. Map each person to the role that matches what they actually need to do — not the most senior role available."
+        points={[
+          'Every market needs at least one Regional Admin for instance setup.',
+          'Viewer access is read-only and is the right choice for stakeholders who only need visibility.',
+          'Single sign-on means users are invited on your market domain rather than given separate credentials.',
+        ]}
+        marketData={marketData}
+        setMarketData={setMarketData}
+      />
+
       {/* Role guide */}
       <div className="bg-white rounded-lg border p-6">
         <button

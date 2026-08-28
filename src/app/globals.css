@@ -3,21 +3,39 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  /* Surfaces */
+  --canvas: #f4f5f8;
+  --panel: #ffffff;
+  --line: #e5e7eb;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Brand */
+  --ink: #1b2a4a;
+  --accent: #7b2d8b;
+  --accent-soft: #f3e9f6;
+
+  /* Text */
+  --text: #1f2937;
+  --text-muted: #6b7280;
+
+  /* Status */
+  --ready: #059669;
+  --review: #d97706;
+  --blocker: #dc2626;
+
+  /* Type */
+  --font-display: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  --font-body: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Legacy tokens kept for the base template */
+  --background: var(--canvas);
+  --foreground: var(--text);
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: var(--canvas);
+  font-family: var(--font-display);
 }
 
 @layer utilities {
